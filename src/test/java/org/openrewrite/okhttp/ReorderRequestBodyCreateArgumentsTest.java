@@ -55,7 +55,7 @@ class ReorderRequestBodyCreateArgumentsTest implements RewriteTest {
           """
             import okhttp3.MediaType;
             import okhttp3.RequestBody;
-                          
+
             class MyTest {
                 void testMethod() {
                     MediaType mediaType = MediaType.parse("application/json");
@@ -75,7 +75,7 @@ class ReorderRequestBodyCreateArgumentsTest implements RewriteTest {
           """
             import okhttp3.MediaType;
             import okhttp3.RequestBody;
-                          
+
             class MyTest {
                 void testMethod() {
                     MediaType mediaType = MediaType.parse("application/json");
