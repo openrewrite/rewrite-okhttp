@@ -28,7 +28,7 @@ class UpgradeMockWebServer3Test implements RewriteTest {
     @Test
     void upgradeMockWebServer3Core() {
         rewriteRun(
-          spec -> spec.recipeFromResources("org.openrewrite.okhttp.UpgradeMockWebServer3"),
+          spec -> spec.recipeFromResources( "org.openrewrite.okhttp.UpgradeMockWebServer3" ),
           //language=xml
           pomXml(
             """
@@ -47,12 +47,12 @@ class UpgradeMockWebServer3Test implements RewriteTest {
                 </dependencies>
               </project>
               """,
-            spec -> spec.after(actual ->
-              assertThat(actual)
-                .doesNotContain("<artifactId>mockwebserver</artifactId>")
-                .doesNotContain("<version>4.11.0</version>")
-                .contains("<artifactId>mockwebserver3</artifactId>")
-                .containsPattern("<version>(5\\..*)</version>")
+            spec -> spec.after( actual ->
+              assertThat( actual )
+                .doesNotContain( "<artifactId>mockwebserver</artifactId>" )
+                .doesNotContain( "<version>4.11.0</version>" )
+                .contains( "<artifactId>mockwebserver3</artifactId>" )
+                .containsPattern( "<version>(5\\..*)</version>" )
                 .actual()
             )
           )
@@ -62,7 +62,7 @@ class UpgradeMockWebServer3Test implements RewriteTest {
     @Test
     void upgradeMockWebServer3JUnit4() {
         rewriteRun(
-          spec -> spec.recipeFromResources("org.openrewrite.okhttp.UpgradeMockWebServer3JUnit4"),
+          spec -> spec.recipeFromResources( "org.openrewrite.okhttp.UpgradeMockWebServer3JUnit4" ),
           //language=xml
           pomXml(
             """
@@ -81,12 +81,12 @@ class UpgradeMockWebServer3Test implements RewriteTest {
                 </dependencies>
               </project>
               """,
-            spec -> spec.after(actual ->
-              assertThat(actual)
-                .doesNotContain("<artifactId>mockwebserver</artifactId>")
-                .doesNotContain("<version>4.11.0</version>")
-                .contains("<artifactId>mockwebserver3-junit4</artifactId>")
-                .containsPattern("<version>(5\\..*)</version>")
+            spec -> spec.after( actual ->
+              assertThat( actual )
+                .doesNotContain( "<artifactId>mockwebserver</artifactId>" )
+                .doesNotContain( "<version>4.11.0</version>" )
+                .contains( "<artifactId>mockwebserver3-junit4</artifactId>" )
+                .containsPattern( "<version>(5\\..*)</version>" )
                 .actual()
             )
           )
@@ -96,7 +96,7 @@ class UpgradeMockWebServer3Test implements RewriteTest {
     @Test
     void upgradeMockWebServer3JUnit5() {
         rewriteRun(
-          spec -> spec.recipeFromResources("org.openrewrite.okhttp.UpgradeMockWebServer3JUnit5"),
+          spec -> spec.recipeFromResources( "org.openrewrite.okhttp.UpgradeMockWebServer3JUnit5" ),
           //language=xml
           pomXml(
             """
@@ -115,12 +115,12 @@ class UpgradeMockWebServer3Test implements RewriteTest {
                 </dependencies>
               </project>
               """,
-            spec -> spec.after(actual ->
-              assertThat(actual)
-                .doesNotContain("<artifactId>mockwebserver</artifactId>")
-                .doesNotContain("<version>4.11.0</version>")
-                .contains("<artifactId>mockwebserver3-junit5</artifactId>")
-                .containsPattern("<version>(5\\..*)</version>")
+            spec -> spec.after( actual ->
+              assertThat( actual )
+                .doesNotContain( "<artifactId>mockwebserver</artifactId>" )
+                .doesNotContain( "<version>4.11.0</version>" )
+                .contains( "<artifactId>mockwebserver3-junit5</artifactId>" )
+                .containsPattern( "<version>(5\\..*)</version>" )
                 .actual()
             )
           )
