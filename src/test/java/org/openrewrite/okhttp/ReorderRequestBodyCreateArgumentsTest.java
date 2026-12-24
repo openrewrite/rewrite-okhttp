@@ -28,11 +28,11 @@ import static org.openrewrite.java.Assertions.java;
 class ReorderRequestBodyCreateArgumentsTest implements RewriteTest {
     @Override
     public void defaults(RecipeSpec spec) {
-        spec.recipe(Environment.builder()
-            .scanRuntimeClasspath("org.openrewrite.okhttp")
-            .build()
-            .activateRecipes("org.openrewrite.okhttp.ReorderRequestBodyCreateArguments"))
-          .parser(JavaParser.fromJavaVersion().classpathFromResources(new InMemoryExecutionContext(), "okhttp-4", "okio-jvm-3"));
+        spec.recipe( Environment.builder()
+          .scanRuntimeClasspath( "org.openrewrite.okhttp" )
+          .build()
+          .activateRecipes( "org.openrewrite.okhttp.ReorderRequestBodyCreateArguments" ) )
+          .parser( JavaParser.fromJavaVersion().classpathFromResources( new InMemoryExecutionContext(), "okhttp-4", "okio-jvm-3" ) );
     }
 
     @DocumentExample
@@ -41,28 +41,28 @@ class ReorderRequestBodyCreateArgumentsTest implements RewriteTest {
         //language=java
         rewriteRun(
           java(
-          """
-            import okhttp3.MediaType;
-            import okhttp3.RequestBody;
-
-            class MyTest {
-                void testMethod() {
-                    MediaType mediaType = MediaType.parse("application/json");
-                    RequestBody body = RequestBody.create(mediaType, "some request");
-                }
-            }
-            """,
-          """
-            import okhttp3.MediaType;
-            import okhttp3.RequestBody;
-
-            class MyTest {
-                void testMethod() {
-                    MediaType mediaType = MediaType.parse("application/json");
-                    RequestBody body = RequestBody.create("some request", mediaType);
-                }
-            }
             """
+              import okhttp3.MediaType;
+              import okhttp3.RequestBody;
+
+              class MyTest {
+                  void testMethod() {
+                      MediaType mediaType = MediaType.parse("application/json");
+                      RequestBody body = RequestBody.create(mediaType, "some request");
+                  }
+              }
+              """,
+            """
+              import okhttp3.MediaType;
+              import okhttp3.RequestBody;
+
+              class MyTest {
+                  void testMethod() {
+                      MediaType mediaType = MediaType.parse("application/json");
+                      RequestBody body = RequestBody.create("some request", mediaType);
+                  }
+              }
+              """
           )
         );
     }
@@ -72,17 +72,17 @@ class ReorderRequestBodyCreateArgumentsTest implements RewriteTest {
         //language=java
         rewriteRun(
           java(
-          """
-            import okhttp3.MediaType;
-            import okhttp3.RequestBody;
-
-            class MyTest {
-                void testMethod() {
-                    MediaType mediaType = MediaType.parse("application/json");
-                    RequestBody body = RequestBody.create("some request", mediaType);
-                }
-            }
             """
+              import okhttp3.MediaType;
+              import okhttp3.RequestBody;
+
+              class MyTest {
+                  void testMethod() {
+                      MediaType mediaType = MediaType.parse("application/json");
+                      RequestBody body = RequestBody.create("some request", mediaType);
+                  }
+              }
+              """
           )
         );
     }
